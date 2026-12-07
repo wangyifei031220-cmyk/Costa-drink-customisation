@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Costa Coffee – Customise your drink</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&display=swap">
+<style>
+:root{--bg:#FCEEE3;--bg2:#FDF4EC;--ink:#5A2812;--line:#E6CDBB;--card:#FFF8F2;--cardb:#EAD3C2;--soft:#F2DACA;--btn:#5A2812;--btnfg:#FFF6EC;--acc:#E0802E;--pillbg:rgba(255,255,255,.3);--sel:#FCEFE5;--selb:#D9A98B;--chk:#fff7f1;--streak:255,255,255;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E130D;--bg2:#241710;--ink:#F6E6D6;--line:#4A3326;--card:#2B1C14;--cardb:#4A3326;--soft:#4A3326;--btn:#E0A15A;--btnfg:#2B1409;--pillbg:rgba(255,255,255,.04);--sel:#3A2518;--selb:#B87B43;--chk:#2B1C14;--streak:255,200,150}}
+:root[data-theme="dark"]{--bg:#1E130D;--bg2:#241710;--ink:#F6E6D6;--line:#4A3326;--card:#2B1C14;--cardb:#4A3326;--soft:#4A3326;--btn:#E0A15A;--btnfg:#2B1409;--pillbg:rgba(255,255,255,.04);--sel:#3A2518;--selb:#B87B43;--chk:#2B1C14;--streak:255,200,150}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 52%,var(--bg2) 100%);color:var(--ink);font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.page{container-type:inline-size;max-width:1120px;margin:0 auto}
+.in{--u:calc(100cqw/830);position:relative;overflow:clip}
+.in::before{content:"";position:absolute;inset:0 38% 0 0;pointer-events:none;background:linear-gradient(112deg,rgba(var(--streak),0) 0 6%,rgba(var(--streak),.22) 6% 11%,rgba(var(--streak),0) 11% 17%,rgba(var(--streak),.14) 17% 20%,rgba(var(--streak),0) 20%);opacity:.7}
+.hd{height:calc(var(--u)*36);padding:0 calc(var(--u)*24);display:flex;align-items:center;border-bottom:1px solid var(--ink);position:relative}
+.logo{font-weight:800;font-size:calc(var(--u)*25);letter-spacing:.05em}
+.cartc{margin-left:auto;font-size:calc(var(--u)*11);display:flex;gap:calc(var(--u)*6);align-items:center}
+.cartc i{font-style:normal;background:var(--btn);color:var(--btnfg);min-width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:99px;display:grid;place-items:center;font-size:calc(var(--u)*9.5);padding:0 calc(var(--u)*4)}
+.main{display:grid;grid-template-columns:446fr 384fr;position:relative}
+.left{padding:calc(var(--u)*12) 0 calc(var(--u)*24) calc(var(--u)*24);display:flex;flex-direction:column}
+h1{font-weight:700;font-size:calc(var(--u)*33.5);line-height:1.1;margin:0}
+.hero{display:flex;align-items:center;padding:calc(var(--u)*14) 0 calc(var(--u)*4) calc(var(--u)*22);min-height:calc(var(--u)*274)}
+.col{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*11)}
+.cbox svg{display:block;width:100%;height:100%;overflow:visible}
+.lab{font-size:calc(var(--u)*10.5);font-weight:700;padding:calc(var(--u)*3.5) calc(var(--u)*16);border-radius:99px;white-space:nowrap}
+.l1{background:var(--soft)}.l2{background:var(--btn);color:var(--btnfg)}
+.arrow{width:calc(var(--u)*30);margin:0 calc(var(--u)*22) calc(var(--u)*30);flex:none}.arrow svg{display:block;width:100%}
+.cap{text-align:center;margin:0 calc(var(--u)*16) calc(var(--u)*13) 0;font-size:calc(var(--u)*12);min-height:calc(var(--u)*16)}
+.pick{border-top:1px solid var(--line);margin-right:calc(var(--u)*20);padding-top:calc(var(--u)*6);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*6)}
+.sl{display:flex;align-items:center;gap:calc(var(--u)*8);height:calc(var(--u)*14);font-size:calc(var(--u)*9.5);font-weight:700;margin:0 calc(var(--u)*10)}
+.sl::before,.sl::after{content:"";flex:1;height:1px;background:var(--cardb)}.sl.e{visibility:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*6)}
+.pk{background:none;border:calc(var(--u)*1.6) solid transparent;border-radius:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*6);display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*11.5);font-weight:700;transition:border-color .25s,background .25s,transform .2s}
+.pk:hover{transform:translateY(calc(var(--u)*-2))}
+.pk[aria-pressed="true"]{border-color:var(--acc)}
+.pk .tb{height:calc(var(--u)*92);width:calc(var(--u)*88);margin-bottom:calc(var(--u)*4);display:grid;place-items:end center}
+.pk .tb svg{height:calc(var(--u)*98);width:auto;overflow:visible;margin-bottom:calc(var(--u)*-6)}
+.right{padding:calc(var(--u)*10) calc(var(--u)*18) calc(var(--u)*18) calc(var(--u)*24);display:flex;flex-direction:column}
+h2{font-weight:700;font-size:calc(var(--u)*33);line-height:1.1;margin:0 0 calc(var(--u)*2)}
+h3{font-size:calc(var(--u)*15.5);font-weight:700;margin:0 0 calc(var(--u)*6)}
+.sec{padding:calc(var(--u)*3) 0 calc(var(--u)*11);border-bottom:1px solid var(--line)}.sec.last{border:0;padding-bottom:calc(var(--u)*12)}
+.pills{display:flex;gap:calc(var(--u)*8)}
+.pill{flex:1;border:calc(var(--u)*1.1) solid var(--ink);border-radius:99px;background:var(--pillbg);height:calc(var(--u)*25);font-size:calc(var(--u)*12.5);transition:background .2s,color .2s,transform .15s}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed="true"]{background:var(--btn);color:var(--btnfg);border-color:var(--btn);font-weight:700}
+.xg{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*7) calc(var(--u)*8)}
+.xc{display:flex;align-items:center;gap:calc(var(--u)*8);background:var(--card);border:1px solid var(--cardb);border-radius:calc(var(--u)*7);padding:0 calc(var(--u)*8) 0 calc(var(--u)*9);height:calc(var(--u)*47);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.xc:hover{box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) calc(var(--u)*-6) rgba(90,40,18,.5)}
+.xc:has(input:checked){border-color:var(--selb);background:var(--sel)}
+.xc input{appearance:none;-webkit-appearance:none;width:calc(var(--u)*15);height:calc(var(--u)*15);border:calc(var(--u)*1.6) solid var(--ink);border-radius:calc(var(--u)*3.2);margin:0;display:grid;place-items:center;flex:none;cursor:pointer;background:var(--chk);transition:.2s}
+.xc input:checked{background:var(--btn);border-color:var(--btn)}
+.xc input:checked::after{content:"";width:28%;height:56%;border:solid var(--btnfg);border-width:0 calc(var(--u)*1.8) calc(var(--u)*1.8) 0;transform:translateY(-8%) rotate(45deg)}
+.xc b{font-size:calc(var(--u)*12);font-weight:600;line-height:1.12;flex:1}
+.xc svg{height:calc(var(--u)*36);width:calc(var(--u)*56);flex:none;overflow:visible}
+.sum{margin-top:auto;padding-top:calc(var(--u)*8)}
+.add{display:flex;justify-content:space-between;align-items:center;width:100%;height:calc(var(--u)*49);border:0;border-radius:calc(var(--u)*7);background:var(--btn);color:var(--btnfg);padding:0 calc(var(--u)*22);font-weight:700;font-size:calc(var(--u)*21);box-shadow:0 calc(var(--u)*8) calc(var(--u)*18) calc(var(--u)*-10) var(--btn);transition:transform .15s,filter .2s}
+.add:hover{filter:brightness(1.12)}.add:active{transform:scale(.99)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;font-size:15px;max-width:92vw;text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(-22px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:none}}
+@keyframes tint{from{opacity:.35}to{opacity:1}}
+.a-rise{animation:rise .5s ease-out both}.a-drop{animation:drop .6s cubic-bezier(.3,1.3,.5,1) both}.a-tint{animation:tint .45s ease-out both}
+.hint{margin:calc(var(--u)*-2) 0 calc(var(--u)*8);font-size:calc(var(--u)*10.5);font-weight:500;opacity:.7}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*7) calc(var(--u)*8)}
+.ing{display:flex;align-items:center;gap:calc(var(--u)*9);background:var(--card);border:1px solid var(--cardb);border-radius:calc(var(--u)*7);height:calc(var(--u)*42);padding:0 calc(var(--u)*9);text-align:left;transition:border-color .2s,box-shadow .2s,transform .15s}
+button.ing:hover:not(:disabled){border-color:var(--selb);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) calc(var(--u)*-6) rgba(90,40,18,.5)}
+button.ing:active:not(:disabled){transform:scale(.98)}button.ing:disabled{opacity:.45;cursor:not-allowed}
+.ing .sw{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;flex:none;box-shadow:inset 0 calc(var(--u)*-3) calc(var(--u)*5) rgba(0,0,0,.18),inset 0 calc(var(--u)*1.5) calc(var(--u)*3) rgba(255,255,255,.5)}
+.ing span{flex:1;line-height:1.1}.ing b{display:block;font-size:calc(var(--u)*12)}.ing small{font-size:calc(var(--u)*9.5);opacity:.65;font-weight:500}
+.ing em{font-style:normal;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:var(--btn);color:var(--btnfg);display:grid;place-items:center;font-size:calc(var(--u)*14);line-height:1}
+.ing.note{border-style:dashed;background:transparent}
+.sh{display:flex;align-items:center;margin-bottom:calc(var(--u)*6)}.sh h3{margin:0}.sh .r{margin-left:auto;display:flex;gap:calc(var(--u)*6)}
+.mini{border:1px solid var(--ink);background:var(--pillbg);border-radius:99px;padding:calc(var(--u)*2.5) calc(var(--u)*11);font-size:calc(var(--u)*10.5)}
+.mini[aria-pressed="true"]{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}.mini:disabled{opacity:.4;cursor:not-allowed}
+.rec{background:var(--card);border:1px solid var(--cardb);border-radius:calc(var(--u)*7);padding:calc(var(--u)*2) calc(var(--u)*11);min-height:calc(var(--u)*40)}
+.row{display:flex;align-items:center;gap:calc(var(--u)*9);padding:calc(var(--u)*6) 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row .d{width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+.row b{flex:1;font-size:calc(var(--u)*12);font-weight:600}.row span{font-size:calc(var(--u)*10.5);opacity:.7;font-weight:500}
+.row button{width:calc(var(--u)*20);height:calc(var(--u)*20);border:1px solid var(--cardb);border-radius:50%;background:none;font-size:calc(var(--u)*12);line-height:1}
+.empty{padding:calc(var(--u)*10) 0;text-align:center;font-size:calc(var(--u)*11);opacity:.65;font-weight:500}
+.left{position:sticky;top:0;align-self:start}
+[hidden]{display:none!important}
+a.logo{color:inherit;text-decoration:none;display:flex}.cartc{text-decoration:none;color:inherit;border:1px solid var(--ink);border-radius:99px;padding:calc(var(--u)*3) calc(var(--u)*10);transition:background .2s}.cartc:hover{background:var(--soft)}
+.hn{margin-left:auto}.hn a{color:inherit;text-decoration:none;font-size:calc(var(--u)*12);border-bottom:1px solid var(--ink)}
+.cmain{display:grid;grid-template-columns:510fr 320fr;gap:calc(var(--u)*26);padding:calc(var(--u)*16) calc(var(--u)*24) calc(var(--u)*34);align-items:start;min-height:calc(var(--u)*430)}
+.cmain h1,.done h1{font-weight:700;font-size:calc(var(--u)*33.5);line-height:1.1;margin:0}
+.csub{margin:calc(var(--u)*4) 0 calc(var(--u)*12);font-size:calc(var(--u)*12);opacity:.7;font-weight:500;min-height:calc(var(--u)*14)}
+.item{display:grid;grid-template-columns:calc(var(--u)*64) 1fr auto;gap:calc(var(--u)*14);background:var(--card);border:1px solid var(--cardb);border-radius:calc(var(--u)*10);padding:calc(var(--u)*12) calc(var(--u)*14);margin-bottom:calc(var(--u)*10);align-items:center}
+.ci svg{width:100%;height:auto;display:block;overflow:visible}
+.cd h3{margin:0 0 calc(var(--u)*3);font-size:calc(var(--u)*15)}.cd p{margin:0;font-size:calc(var(--u)*11);font-weight:500;opacity:.78;line-height:1.35}
+.ca{display:flex;align-items:center;gap:calc(var(--u)*12);margin-top:calc(var(--u)*9)}
+.qty{display:flex;align-items:center;border:1px solid var(--ink);border-radius:99px;background:var(--pillbg)}.qty button{width:calc(var(--u)*24);height:calc(var(--u)*24);border:0;background:none;font-size:calc(var(--u)*14)}.qty span{min-width:calc(var(--u)*18);text-align:center;font-size:calc(var(--u)*12)}
+.lnk{border:0;background:none;font-size:calc(var(--u)*11);text-decoration:underline;opacity:.75;padding:0}.lnk:hover{opacity:1}
+.cp{text-align:right}.cp b{display:block;font-size:calc(var(--u)*16)}.cp small{font-size:calc(var(--u)*10);opacity:.65;font-weight:500}
+.cempty{text-align:center;padding:calc(var(--u)*48) 0;background:var(--card);border:1px dashed var(--cardb);border-radius:calc(var(--u)*10)}
+.ce{width:calc(var(--u)*46);height:calc(var(--u)*46);margin:0 auto calc(var(--u)*10);color:var(--ink);opacity:.7}.ce svg{width:100%;height:100%}
+.cempty h3{margin:0;font-size:calc(var(--u)*17)}.cempty p{margin:calc(var(--u)*4) 0 calc(var(--u)*14);font-size:calc(var(--u)*11.5);opacity:.7;font-weight:500}
+.btn{display:inline-block;background:var(--btn);color:var(--btnfg);text-decoration:none;border-radius:99px;padding:calc(var(--u)*8) calc(var(--u)*22);font-size:calc(var(--u)*12.5)}
+.sumcard{position:sticky;top:calc(var(--u)*14);background:var(--card);border:1px solid var(--cardb);border-radius:calc(var(--u)*12);padding:calc(var(--u)*16)}
+.sumcard h3{margin:0 0 calc(var(--u)*10);font-size:calc(var(--u)*17)}
+.eta{margin:calc(var(--u)*8) 0 calc(var(--u)*12);font-size:calc(var(--u)*10.5);opacity:.7;font-weight:500}
+.promo{display:flex;gap:calc(var(--u)*6)}.promo input{flex:1;min-width:0;border:1px solid var(--cardb);background:var(--chk);color:var(--ink);border-radius:99px;padding:calc(var(--u)*5) calc(var(--u)*12);font:inherit;font-size:calc(var(--u)*11.5)}
+.pmsg{margin:calc(var(--u)*5) 0 calc(var(--u)*10);font-size:calc(var(--u)*10);opacity:.65;font-weight:500;min-height:calc(var(--u)*12)}
+.rows{margin:0 0 calc(var(--u)*12)}.rows div{display:flex;justify-content:space-between;padding:calc(var(--u)*4) 0;font-size:calc(var(--u)*12)}.rows dt,.rows dd{margin:0}.rows .tot{border-top:1px solid var(--line);margin-top:calc(var(--u)*4);padding-top:calc(var(--u)*9);font-size:calc(var(--u)*17);font-weight:700}
+.sumcard .add{height:calc(var(--u)*44);font-size:calc(var(--u)*17)}.add:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.done{display:grid;place-items:center;padding:calc(var(--u)*30) calc(var(--u)*24) calc(var(--u)*46);min-height:calc(var(--u)*440)}
+.dc{width:min(100%,calc(var(--u)*440));text-align:center;background:var(--card);border:1px solid var(--cardb);border-radius:calc(var(--u)*14);padding:calc(var(--u)*26)}
+.ok{width:calc(var(--u)*56);height:calc(var(--u)*56);border-radius:50%;background:var(--btn);color:var(--btnfg);display:grid;place-items:center;margin:0 auto calc(var(--u)*12)}.ok svg{width:55%;height:55%}
+.dsub{margin:calc(var(--u)*6) 0 calc(var(--u)*14);font-size:calc(var(--u)*12.5);font-weight:500}
+.dc ul{list-style:none;margin:0;padding:calc(var(--u)*8) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}.dc li{display:flex;justify-content:space-between;gap:calc(var(--u)*10);padding:calc(var(--u)*4) 0;font-size:calc(var(--u)*12)}
+.dtot{display:flex;justify-content:space-between;padding:calc(var(--u)*10) 0 0;font-size:calc(var(--u)*16)}.dc .eta{text-align:left;margin-bottom:calc(var(--u)*14)}
+.toast button{margin-left:8px;border:0;background:var(--acc);color:#fff;border-radius:99px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+.toast.on{pointer-events:auto}
+.bob{animation:bob 5.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(calc(var(--u)*-4))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+@container (max-width:700px){
+.in{--u:calc(100cqw/430)}.main{grid-template-columns:1fr}.in::before{inset:0 0 50% 0}
+.left{padding-right:calc(var(--u)*14);position:static}.cmain{grid-template-columns:1fr}.sumcard{position:static}.item{grid-template-columns:calc(var(--u)*54) 1fr auto;gap:calc(var(--u)*10)}.pick{margin-right:0}.right{padding:calc(var(--u)*14) calc(var(--u)*18) calc(var(--u)*22)}.hero{padding-left:calc(var(--u)*6)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl" viewBox="0 0 91.10 21.50"><path fill-rule="evenodd" d="M79.10 0.70L78.50 1.20L77.90 2.50L77.80 3.20L77.40 4.40L77.20 4.70L76.80 6.40L76.10 8.30L75.70 10.30L75.20 11.40L74.90 12.80L74.20 14.40L73.80 16.20L73.30 17.50L73.30 17.80L73.20 17.90L73.30 18.50L73.70 18.80L77.90 18.80L78.40 18.60L78.70 18.30L79.10 17.00L79.40 16.40L79.90 15.90L80.40 15.70L83.10 15.70L83.20 15.60L84.00 15.60L84.60 15.80L85.10 16.20L85.70 17.30L86.10 18.50L86.50 18.80L86.80 18.90L90.30 18.90L90.80 18.70L91.10 18.40L91.10 17.60L91.00 17.50L90.90 16.80L90.10 14.50L89.80 12.90L89.10 11.10L88.90 10.10L88.60 9.20L88.10 8.20L88.10 7.90L87.80 7.00L87.80 6.60L87.10 4.90L86.60 2.60L86.10 1.20L85.80 0.80L85.30 0.50L79.70 0.50ZM82.10 6.70L82.50 6.70L82.80 7.00L83.10 8.00L83.20 8.80L83.70 10.10L83.70 10.80L83.50 11.20L83.10 11.50L82.60 11.50L82.50 11.60L81.40 11.50L81.20 11.40L80.80 10.90L80.80 10.00L80.90 9.90L81.20 8.40L81.80 7.00ZM70.10 0.30L67.40 0.30L67.30 0.40L57.80 0.50L57.40 0.70L57.00 1.50L57.00 4.40L57.20 4.80L57.80 5.20L60.50 5.30L60.80 5.40L61.30 5.80L61.50 6.30L61.50 7.40L61.60 7.50L61.50 7.60L61.50 18.20L61.60 18.40L62.20 18.90L62.60 18.90L62.70 19.00L63.30 19.00L63.40 18.90L66.10 18.90L66.40 18.80L66.80 18.40L66.90 18.10L66.90 15.90L66.80 15.80L66.90 6.00L67.00 5.80L67.70 5.20L70.30 5.20L70.80 5.00L71.10 4.70L71.30 4.20L71.30 1.50L70.90 0.70ZM46.50 0.30L45.70 0.60L44.70 1.30L44.20 1.80L43.40 2.90L43.10 3.50L42.90 4.20L42.90 4.60L42.80 4.70L42.80 5.10L42.70 5.20L42.80 7.30L42.90 7.40L42.90 7.90L43.20 8.90L44.20 10.60L45.80 12.70L46.30 13.80L46.30 14.10L46.50 14.60L46.50 15.60L46.00 17.20L45.50 18.00L44.40 19.20L44.30 19.60L44.50 20.00L45.40 20.50L46.40 20.80L47.30 20.90L49.40 21.50L49.50 21.40L49.90 21.40L50.70 20.90L52.10 19.20L53.00 17.70L53.00 17.50L53.30 16.90L53.30 16.60L53.50 16.10L53.50 15.60L53.60 15.50L53.60 14.10L53.00 12.10L52.50 11.20L51.40 9.80L50.20 8.00L49.80 6.70L49.70 5.30L49.80 5.20L49.80 4.50L50.00 3.80L50.40 3.10L51.60 1.80L51.80 1.40L51.80 0.90L51.60 0.60L51.10 0.40ZM26.50 0.20L25.00 0.90L24.00 1.20L22.50 2.10L21.30 3.30L20.20 4.80L19.40 6.60L19.10 7.60L19.00 8.60L18.90 8.70L18.90 11.40L19.00 11.50L19.10 12.50L19.70 13.70L20.00 14.60L20.90 15.90L21.80 16.90L22.80 17.70L23.30 17.90L23.50 18.10L25.30 18.90L25.60 18.90L26.80 19.30L28.20 19.40L28.30 19.50L29.70 19.50L29.80 19.40L30.30 19.40L31.20 19.10L32.10 19.00L33.20 18.60L33.40 18.40L34.60 17.80L35.60 17.00L36.70 15.70L37.80 14.10L38.00 13.40L38.60 12.20L38.60 11.90L38.80 11.40L38.80 8.50L38.70 8.40L38.60 7.50L37.90 5.40L37.50 4.60L36.40 3.20L35.20 2.00L33.00 0.80L32.80 0.80L31.40 0.20L31.00 0.20L30.90 0.10L26.90 0.10L26.80 0.20ZM28.30 5.30L29.70 5.30L31.60 6.20L32.80 7.50L33.10 8.10L33.30 8.80L33.30 9.20L33.40 9.30L33.30 10.80L33.10 11.40L32.50 12.50L31.40 13.60L30.60 14.00L29.90 14.10L29.80 14.20L28.10 14.20L28.00 14.10L27.60 14.10L27.00 13.90L26.30 13.50L25.80 13.10L25.00 12.20L24.30 10.40L24.30 9.20L25.10 7.30L25.60 6.70L26.30 6.10ZM8.80 0.00L8.70 0.10L7.80 0.10L7.70 0.20L6.90 0.30L4.60 1.20L3.40 2.00L2.20 3.20L1.90 3.70L1.50 4.10L1.00 4.90L0.50 6.40L0.30 6.70L0.30 7.00L0.10 7.50L0.10 8.00L0.00 8.10L0.00 11.50L0.40 12.90L0.70 13.40L0.70 13.60L1.20 14.70L2.60 16.60L3.60 17.50L4.90 18.20L5.40 18.60L6.20 18.90L7.20 19.00L7.30 19.10L7.70 19.10L7.80 19.20L8.20 19.20L8.80 19.40L10.00 19.40L10.10 19.30L10.80 19.30L10.90 19.20L11.50 19.20L11.60 19.10L12.10 19.10L12.20 19.00L13.00 18.90L15.10 17.90L16.10 17.00L16.30 16.50L16.00 15.70L13.90 13.50L13.50 13.30L12.80 13.40L12.00 13.90L11.40 14.10L11.00 14.10L10.90 14.20L9.30 14.20L9.20 14.10L8.80 14.10L7.70 13.60L6.30 12.40L5.90 11.80L5.40 10.40L5.40 9.00L5.80 7.80L6.30 6.90L7.20 6.00L8.70 5.20L9.00 5.20L9.10 5.10L10.30 5.10L10.40 5.20L10.80 5.20L12.80 6.10L13.50 6.10L13.90 5.90L15.90 3.60L16.10 3.20L16.10 2.40L15.80 2.00L14.70 1.20L12.20 0.20L10.90 0.10L10.80 0.00Z"/></symbol></svg>
+<div class="page"><div id="vs"><div class="in">
+<header class="hd"><a class="logo" href="#studio" aria-label="Costa Coffee"><svg viewBox="0 0 91.10 21.50" style="height:calc(var(--u)*19);width:calc(var(--u)*80.5);display:block"><use href="#cl" fill="currentColor"/></svg></a><a class="cartc" href="#cart">Cart <i class="cnt">0</i></a></header>
+<div class="main">
+ <section class="left" aria-label="Drink preview">
+  <h1 id="title">Iced Matcha Latte</h1>
+  <div class="hero">
+   <div class="col"><div class="cbox" id="base" style="width:calc(var(--u)*135);height:calc(var(--u)*161)" role="img" aria-label="Base drink"></div><span class="lab l1">Base drink</span></div>
+   <div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M0.5 5H29M25 1.5L29 5L25 8.5"/></svg></div>
+   <div class="col"><div class="cbox bob" id="mine" style="width:calc(var(--u)*132);height:calc(var(--u)*248)" role="img" aria-label="Your drink"></div><span class="lab l2" id="ml">Your drink</span></div>
+  </div>
+  <p class="cap" id="cap"></p>
+  <div class="pick"><div><div class="sl e">x</div><div class="two" id="pk1"></div></div><div><div class="sl">SEASONAL</div><div class="two" id="pk2"></div></div></div>
+ </section>
+ <section class="right" aria-label="Customise your drink">
+  <h2>Customise your drink</h2>
+  <div class="sec"><h3>Syrup</h3><div class="pills" id="syr"></div></div>
+  <div class="sec"><h3>Ingredients</h3><p class="hint">Each tap pours 60 ml. Build it layer by layer, or start from a classic below.</p><div class="ig" id="ig"></div></div>
+  <div class="sec"><div class="sh"><h3>Your recipe</h3><div class="r"><button class="mini" id="stir" aria-pressed="false">Stir</button><button class="mini" id="reset">Reset</button></div></div><div class="rec" id="rec"></div></div>
+  <div class="sec"><h3>Extras</h3><div class="xg" id="xg"></div></div>
+  <div class="sec"><h3>Ice level</h3><div class="pills" id="ice"></div></div>
+  <div class="sec last"><h3>Sugar level</h3><div class="pills" id="sug"></div></div>
+  <div class="sum"><button class="add" id="add"><span id="addl">Add to cart</span><span id="price"></span></button></div>
+ </section>
+</div></div></div></div>
+<div id="vc" hidden><div class="in"><header class="hd"><a class="logo" href="#studio" aria-label="Costa Coffee"><svg viewBox="0 0 91.10 21.50" style="height:calc(var(--u)*19);width:calc(var(--u)*80.5);display:block"><use href="#cl" fill="currentColor"/></svg></a><nav class="hn"><a href="#studio">← Back to menu</a></nav></header>
+<div id="cartbody" class="cmain"><section class="clist"><h1>Your cart</h1><p class="csub" id="csub"></p><div id="items"></div></section>
+<aside class="cside"><div class="sumcard"><h3>Order summary</h3>
+<div class="pills seg"><button class="pill" data-mode="pickup" aria-pressed="true">Pickup</button><button class="pill" data-mode="delivery" aria-pressed="false">Delivery</button></div><p class="eta" id="eta"></p>
+<div class="promo"><input id="promo" placeholder="Promo code" aria-label="Promo code" autocomplete="off"><button class="mini" id="apply" type="button">Apply</button></div><p class="pmsg" id="pmsg">Try COSTA10 for 10% off</p>
+<dl class="rows"><div><dt>Subtotal</dt><dd id="r-sub"></dd></div><div id="r-disc-row" hidden><dt>Promo</dt><dd id="r-disc"></dd></div><div><dt>Delivery</dt><dd id="r-fee"></dd></div><div class="tot"><dt>Total</dt><dd id="r-total"></dd></div></dl>
+<button class="add" id="go"><span>Checkout</span><span id="go-t"></span></button></div></aside></div>
+<section id="done" class="done" hidden><div class="dc"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Order placed</h1><p class="dsub">Thank you! Your order <b id="onum"></b> is being prepared.</p><ul id="olist"></ul><div class="dtot"><span>Total</span><b id="otot"></b></div><p class="eta" id="oeta"></p><button class="add" id="again"><span>Start a new order</span><span>→</span></button></div></section>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const FLOOR=316,TOP=118,CAP=8,ML=60,PPU=(FLOOR-TOP)/CAP;
+const ING={coffee:{n:"Coffee",c:"#5B341C",p:.35},matcha:{n:"Matcha",c:"#76B03A",p:.45},milk:{n:"Milk",c:"#FFF6E4",p:.15},peach:{n:"Yellow peach",c:"#FFB735",p:.34,f:"peach"},bay:{n:"Bayberry",c:"#D12C4B",p:.34,f:"berry"},vanilla:{n:"Vanilla syrup",c:"#F0D48E",p:.3},hazelnut:{n:"Hazelnut syrup",c:"#9A6238",p:.3}};
+const PRE={matcha:{n:"Matcha Latte",r:[["milk",4],["matcha",4]]},latte:{n:"Iced Latte",r:[["milk",4],["coffee",4]]},peach:{n:"Yellow Peach",r:[["peach",8]]},bay:{n:"Bayberry",r:[["bay",8]]}};
+const EX={caramel:["Caramel drizzle",.4],cream:["Whipped cream",.5],curls:["Chocolate curls",.4],espresso:["Espresso shot",.8],cocoa:["Cocoa dusting",.3],cinnamon:["Cinnamon",.2]};
+const SYN={none:"None",vanilla:"Vanilla",hazelnut:"Hazelnut"};
+const ICE={none:"No ice",less:"Less",regular:"Regular"},DIL={none:0,less:.04,regular:.08},SUG=[0,25,50,100];
+const S={preset:"matcha",layers:[],ex:new Set(["caramel","cream","curls"]),ice:"regular",sugar:50};
+const $=id=>document.getElementById(id);
+const h2r=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const x=h2r(a),y=h2r(b);return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+const rn=(i,m)=>((i*9301+49297)%233280)/233280*m;
+const wIn=y=>160-.2525*(y-100);
+const total=L=>L.reduce((a,l)=>a+l.u,0);
+const BODY="M20 100 L45 298 Q47 314 63 314 L137 314 Q153 314 155 298 L180 100 A80 14 0 0 0 20 100Z";
+const CUBES=[[54,124,36,-12],[104,120,38,10],[142,150,32,-8],[66,158,34,14],[100,176,34,-12]];
+const DROPS=[[34,140,2.2],[40,190,1.8],[46,244,2.4],[168,150,1.9],[162,206,2.5],[156,262,1.8],[52,168,1.5],[150,176,1.6],[58,222,1.7],[142,236,1.4]];
+const FP=[[60,160],[100,186],[140,162],[74,226],[126,236],[96,270],[58,258],[146,262],[104,142],[62,200],[142,206],[100,232]];
+const CUR=[[52,72,-22],[102,22,25],[148,66,-28],[80,6,48],[124,-10,-12],[70,48,10],[132,40,35]];
+function curl(q,u){return `<g transform="translate(${q[0]} ${q[1]}) rotate(${q[2]})"><ellipse cx="1" cy="6" rx="14" ry="2.6" fill="#3A1A08" opacity=".16"/><rect x="-14" y="-5" width="28" height="10" rx="5" fill="url(#chg${u})" stroke="#2A140A" stroke-opacity=".35" stroke-width=".8"/><ellipse cx="14" cy="0" rx="3" ry="4.8" fill="#2A140A"/><ellipse cx="14" cy="0" rx="1.4" ry="2.7" fill="#7A4524"/><rect x="-10" y="-3.6" width="19" height="2.2" rx="1.1" fill="#fff" opacity=".45"/></g>`}
+const tx=(c,sg,ice)=>mix(mix(c,"#E0A867",sg/100*.07),"#EBDCC6",DIL[ice]);
+const VB_MINE="0 -56 200 376",VB_BASE="0 82 200 240";
+
+// ---------- shell (shared by base, thumbnails and the live cup)
+function shell(u,vb){return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs>
+<clipPath id="c${u}"><path d="${BODY}"/></clipPath>
+<linearGradient id="cy${u}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".1" stop-color="#000" stop-opacity=".04"/><stop offset=".26" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<linearGradient id="dp${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".09"/></linearGradient>
+<radialGradient id="cf${u}" cx=".42" cy=".2" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#FFF4E0"/><stop offset="1" stop-color="#F0DDBC"/></radialGradient>
+<linearGradient id="cs${u}" x1="0" y1=".4" x2="0" y2="1"><stop offset="0" stop-color="#C9A877" stop-opacity="0"/><stop offset="1" stop-color="#C9A877" stop-opacity=".45"/></linearGradient>
+<linearGradient id="chg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A5A32"/><stop offset=".5" stop-color="#5A2E16"/><stop offset="1" stop-color="#34190B"/></linearGradient>
+<linearGradient id="cg${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC25A"/><stop offset="1" stop-color="#D4811F"/></linearGradient>
+<linearGradient id="cb${u}" x1="0" x2="1"><stop offset="0" stop-color="#7A3E18"/><stop offset=".45" stop-color="#C47A3E"/><stop offset="1" stop-color="#8A4A22"/></linearGradient>
+<linearGradient id="ig${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".6" stop-color="#E4F1F7" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+<linearGradient id="pg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEAB0"/><stop offset="1" stop-color="#FFC15A"/></linearGradient>
+<radialGradient id="bb${u}" cx=".35" cy=".3"><stop offset="0" stop-color="#FF7C90"/><stop offset=".6" stop-color="#C9264A"/><stop offset="1" stop-color="#7C1130"/></radialGradient>
+<filter id="bl${u}" filterUnits="userSpaceOnUse" x="0" y="60" width="200" height="280"><feGaussianBlur stdDeviation="3.2"/></filter>
+<filter id="sh${u}" filterUnits="userSpaceOnUse" x="-20" y="280" width="240" height="60"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="104" cy="318" rx="76" ry="8" fill="#5A2812" opacity=".26" filter="url(#sh${u})"/>
+<g clip-path="url(#c${u})"><rect x="10" y="90" width="190" height="236" fill="#fff" opacity=".06"/>
+<g id="L${u}"></g><g id="W${u}"></g><g id="S${u}" style="transition:opacity .4s"></g>
+<g id="C${u}">${CUBES.map((q,i)=>`<g class="cb" data-i="${i}" style="transition:opacity .45s" opacity="0"><g transform="rotate(${q[3]} ${q[0]+q[2]/2} ${q[1]+q[2]/2})"><rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[2]}" rx="9" fill="url(#ig${u})" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/><path d="M${q[0]+6} ${q[1]+9} L${q[0]+q[2]*.55} ${q[1]+6} L${q[0]+6} ${q[1]+q[2]*.55}Z" fill="#fff" opacity=".55"/><circle cx="${q[0]+q[2]*.66}" cy="${q[1]+q[2]*.62}" r="1.7" fill="#fff" opacity=".8"/></g></g>`).join("")}</g>
+<use href="#cl" x="58" y="191" width="84" height="19.8" fill="#000" opacity=".16" transform="translate(1 1.6)"/><use href="#cl" x="58" y="191" width="84" height="19.8" fill="#fff"/>
+<g id="D${u}" style="transition:opacity .5s" opacity="0">${DROPS.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><circle cx="${q[0]-q[2]*.3}" cy="${q[1]-q[2]*.35}" r="${q[2]*.35}" fill="#fff"/>`).join("")}</g>
+<path d="M34 124 L52 270 L62 270 L44 122Z" fill="#fff" opacity=".35"/><path d="M168 130 L158 250" stroke="#fff" stroke-opacity=".3" stroke-width="3.2" stroke-linecap="round"/></g>
+<g id="P${u}"></g><g id="T${u}" style="transition:opacity .4s"></g>
+<path d="M20 100 L45 298 Q47 314 63 314 L137 314 Q153 314 155 298 L180 100" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.6" stroke-linejoin="round"/>
+<ellipse cx="100" cy="100" rx="80" ry="14" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.8"/>
+<path d="M24 103 A77 12 0 0 0 176 103" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.4" stroke-linecap="round"/></svg>`}
+
+// ---------- liquid: layers, soft interfaces, drips, fruit, surface
+function liq(u,L,mixV,ice,sg,disp){
+  const t=total(L)||1;let av=[0,0,0];L.forEach(l=>h2r(ING[l.k].c).forEach((v,i)=>av[i]+=v*l.u/t));
+  const avg="#"+av.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+  const cols=L.map(l=>tx(mix(ING[l.k].c,avg,mixV),sg,ice));
+  let cum=0,h="",defs="",fr="",pour=-1;
+  L.forEach((l,i)=>{const y1=FLOOR-cum*PPU;cum+=l.u;const y0=FLOOR-cum*PPU;
+    h+=`<rect x="10" y="${y0.toFixed(1)}" width="190" height="${(y1-y0+.6).toFixed(1)}" fill="${cols[i]}"/>`;
+    if(i>0&&l.u>.05&&mixV<.9){defs+=`<linearGradient id="bg${u}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cols[i]}"/><stop offset="1" stop-color="${cols[i-1]}"/></linearGradient>`;
+      h+=`<rect x="10" y="${(y1-9).toFixed(1)}" width="190" height="18" fill="url(#bg${u}${i})"/>`;
+      const sd=(i*29)%26,o=(.85*(1-mixV)).toFixed(2),yy=y1.toFixed(1);
+      h+=`<g filter="url(#bl${u})"><g fill="${cols[i]}" opacity="${o}"><path d="M${34+sd} ${yy} C${52+sd} ${yy} ${58+sd} ${(y1+18).toFixed(1)} ${64+sd} ${(y1+38).toFixed(1)} C${70+sd} ${(y1+20).toFixed(1)} ${78+sd} ${yy} ${96+sd} ${yy}Z"/><path d="M${104-sd/2} ${yy} C${118-sd/2} ${yy} ${124-sd/2} ${(y1+14).toFixed(1)} ${128-sd/2} ${(y1+30).toFixed(1)} C${134-sd/2} ${(y1+14).toFixed(1)} ${142-sd/2} ${yy} ${158-sd/2} ${yy}Z"/></g><g fill="${cols[i-1]}" opacity="${(.4*(1-mixV)).toFixed(2)}"><ellipse cx="${70+sd}" cy="${(y1-14).toFixed(1)}" rx="14" ry="6"/><ellipse cx="${132-sd}" cy="${(y1-22).toFixed(1)}" rx="12" ry="5"/></g></g>`}
+    const f=ING[l.k].f;if(f&&l.u>.4)FP.forEach((p,j)=>{if(f==="peach"&&j%2)return;if(p[1]>y0+12&&p[1]<y1-8){fr+=f==="peach"?`<g transform="translate(${p[0]} ${p[1]}) rotate(${(j*37)%60-30}) scale(1.6)"><path d="M-18 7 Q0 -17 20 5 Q2 -1 -18 7Z" fill="url(#pg${u})" stroke="#E8952C" stroke-width=".9"/><path d="M-10 3 Q0 -7 10 2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/></g>`:`<g><circle cx="${p[0]}" cy="${p[1]}" r="${j%3?12:14}" fill="url(#bb${u})"/><circle cx="${p[0]-4}" cy="${p[1]-5}" r="3" fill="#fff" opacity=".75"/><circle cx="${p[0]+5}" cy="${p[1]+4}" r="1.4" fill="#7A0E24" opacity=".6"/></g>`}});
+    if(disp&&l.u-disp[i]>.06)pour=i});
+  const sy=FLOOR-cum*PPU,k=wIn(sy)/wIn(TOP);
+  if(cum>.02){h+=fr;const hh=(FLOOR-sy+30).toFixed(1);h+=`<rect x="10" y="${sy.toFixed(1)}" width="190" height="${hh}" fill="url(#dp${u})"/><rect x="10" y="${sy.toFixed(1)}" width="190" height="${hh}" fill="url(#cy${u})"/><ellipse cx="100" cy="${sy.toFixed(1)}" rx="${(77*k).toFixed(1)}" ry="${(12.5*k).toFixed(1)}" fill="${mix(cols[cols.length-1],"#FFF6DD",.3)}"/>`}
+  return{h:`<defs>${defs}</defs>`+h,sy,cum,k,cols,pour}
+}
+function paint(u,L,o){
+  const r=liq(u,L,o.mix||0,o.ice,o.sugar,o.disp),sy=r.sy,vis=r.cum>.5?1:0;
+  $("L"+u).innerHTML=r.h;
+  const P=$("P"+u);if(P)P.innerHTML=r.pour>=0?`<rect x="95" y="-44" width="10" height="${(sy+44).toFixed(1)}" rx="5" fill="${r.cols[r.pour]}" opacity=".93"/><rect x="98" y="-44" width="2.4" height="${(sy+44).toFixed(1)}" fill="#fff" opacity=".4"/><ellipse cx="100" cy="${sy.toFixed(1)}" rx="18" ry="4" fill="#fff" opacity=".3"/>`:"";
+  const nI={none:0,less:3,regular:5}[o.ice];
+  document.querySelectorAll("#C"+u+" .cb").forEach(g=>{const i=+g.dataset.i,q=CUBES[i],fl=FLOOR-q[2]-6-(i%2)*7,y=Math.min(fl,Math.max(q[1],sy-10));g.setAttribute("transform",`translate(0 ${(y-q[1]).toFixed(1)})`);g.setAttribute("opacity",i<nI?1:0)});
+  $("D"+u).setAttribute("opacity",nI?1:0);
+  const wob=(o.energy||0)*Math.sin(performance.now()/85)*2.2;
+  const T=$("T"+u);T.setAttribute("transform",`translate(100 ${sy.toFixed(1)}) rotate(${(wob*.6).toFixed(2)}) scale(${r.k.toFixed(3)}) translate(-100 -${TOP})`);T.style.opacity=vis;
+  const Sg=$("S"+u);Sg.setAttribute("transform",`translate(0 ${(sy-TOP).toFixed(1)})`);Sg.style.opacity=vis;
+}
+// ---------- toppings (persistent; ride on the surface)
+function buildTop(u,ex,an){
+  const cream=ex.has("cream"),dy=cream?0:64,c=(k,cl)=>an===k?` class="${cl}"`:"";
+  $("W"+u).innerHTML=ex.has("caramel")?`<g${c("caramel","a-rise")} fill="none" stroke-linecap="round"><g stroke="url(#cg${u})" stroke-width="5.5"><path d="M27 108 C33 150 24 172 37 214"/><path d="M173 108 C167 148 177 178 165 222"/><path d="M52 120 C54 172 90 182 100 236"/><path d="M148 120 C146 172 112 182 100 236"/></g><g stroke="#fff" stroke-opacity=".6" stroke-width="1.4" transform="translate(-1.4 -.8)"><path d="M27 112 C32 150 23 172 35 200"/><path d="M173 112 C167 148 176 176 164 206"/></g><g fill="#D98A2B"><circle cx="37" cy="216" r="4.6"/><circle cx="165" cy="224" r="4.6"/><circle cx="100" cy="238" r="5"/></g></g>`:"";
+  $("S"+u).innerHTML=ex.has("espresso")?`<g${c("espresso","a-rise")} filter="url(#bl${u})" fill="none" stroke="#2A1208" stroke-width="10" stroke-linecap="round" opacity=".7"><path d="M64 124 C76 150 58 168 72 196"/><path d="M104 122 C116 152 96 172 110 206"/><path d="M144 124 C152 148 138 164 148 190"/></g>`:"";
+  let o="";
+  const tiers=["M14 108 Q0 82 40 68 Q100 50 160 68 Q200 82 186 108 Q100 138 14 108Z","M34 72 Q24 36 66 28 Q100 18 134 28 Q176 36 166 72 Q100 96 34 72Z","M62 34 Q54 -4 100 -12 Q146 -4 138 34 Q100 54 62 34Z","M84 -6 Q86 -36 120 -46 Q108 -22 116 -6 Q100 6 84 -6Z"];
+  if(cream)o+=`<g${c("cream","a-rise")}>`+tiers.map(t=>`<path d="${t}" fill="url(#cf${u})" stroke="#C8A777" stroke-opacity=".5" stroke-width="1.3"/><path d="${t}" fill="url(#cs${u})"/>`).join("")+`<g fill="none" stroke-linecap="round"><path d="M28 100 Q100 128 172 100" stroke="#D9BF92" stroke-opacity=".6" stroke-width="2"/><path d="M46 76 Q100 94 154 76" stroke="#D9BF92" stroke-opacity=".6" stroke-width="2"/><path d="M72 38 Q100 52 128 38" stroke="#D9BF92" stroke-opacity=".6" stroke-width="2"/><path d="M40 84 Q70 66 112 72" stroke="#fff" stroke-width="5.5" opacity=".9"/><path d="M62 44 Q86 28 118 36" stroke="#fff" stroke-width="5" opacity=".9"/><path d="M88 6 Q104 -8 116 -18" stroke="#fff" stroke-width="3.2" opacity=".9"/></g></g>`;
+  const zz=["M22 90 Q48 70 72 90 Q96 70 120 92 Q146 70 172 90","M46 52 Q72 34 100 52 Q128 34 154 52","M74 12 Q100 -2 128 12"];
+  if(ex.has("caramel"))o+=`<g${c("caramel","a-rise")} transform="translate(0 ${dy})" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="url(#cg${u})" stroke-width="5">${zz.map(p=>`<path d="${p}"/>`).join("")}${cream?'<path d="M46 94 V110 M120 96 V114 M170 92 V106"/>':""}</g><g stroke="#fff" stroke-opacity=".65" stroke-width="1.3" transform="translate(-1 -1.4)">${zz.slice(0,2).map(p=>`<path d="${p}"/>`).join("")}</g></g>`;
+  if(ex.has("curls"))o+=`<g${c("curls","a-drop")} transform="translate(0 ${dy})">${CUR.map(q=>curl(q,u)).join("")}</g>`;
+  if(ex.has("cocoa")){let t="";for(let i=0;i<56;i++){const a=rn(i+2,6.28),r=Math.sqrt(rn(i+5,1));t+=`<circle cx="${(100+Math.cos(a)*r*62).toFixed(1)}" cy="${((cream?50:118)+Math.sin(a)*r*(cream?34:9)).toFixed(1)}" r="${(.8+rn(i+9,1.1)).toFixed(2)}" opacity="${(.55+rn(i+4,.45)).toFixed(2)}"/>`}o+=`<g${c("cocoa","a-rise")} fill="#5A3320">${t}</g>`}
+  if(ex.has("cinnamon"))o+=`<g${c("cinnamon","a-drop")} transform="translate(0 ${cream?0:30})">${[[138,84,16,104],[122,80,0,86]].map(s=>`<g transform="translate(${s[0]} ${s[1]}) rotate(${s[2]})"><rect x="-6.5" y="${-s[3]}" width="13" height="${s[3]}" rx="6.5" fill="url(#cb${u})" stroke="#6B3414" stroke-opacity=".4" stroke-width="1"/><path d="M-2 ${-s[3]+8} V-10 M3 ${-s[3]+12} V-16" stroke="#6B3414" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="0" cy="${-s[3]}" rx="6.5" ry="3.8" fill="#C98048" stroke="#6B3414" stroke-width="1.4"/><path d="M-2.8 ${-s[3]} a2.8 1.7 0 1 1 4.3 .6" fill="none" stroke="#6B3414" stroke-width="1"/></g>`).join("")}</g>`;
+  $("T"+u).innerHTML=o;
+}
+const IC={
+caramel:'<svg viewBox="0 0 62 40"><defs><linearGradient id="i1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC25A"/><stop offset="1" stop-color="#C9741A"/></linearGradient></defs><path d="M4 33 Q4 26 14 27 Q30 25 46 27 Q58 27 57 34 Q56 40 40 39 Q22 40 8 38Q3 38 4 33Z" fill="#E59A2E"/><g fill="url(#i1)" stroke="#A8601A" stroke-opacity=".5" stroke-width=".8"><rect x="9" y="17" width="23" height="18" rx="4.5" transform="rotate(-8 20 26)"/><rect x="30" y="9" width="23" height="20" rx="4.5" transform="rotate(10 41 19)"/></g><path d="M13 22h9M35 14h11" stroke="#fff" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round"/></svg>',
+cream:'<svg viewBox="0 0 62 40"><defs><radialGradient id="i2" cx=".4" cy=".2" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EBD7B5"/></radialGradient></defs><path d="M6 35 Q4 26 17 25 Q19 14 31 14 Q36 4 47 11 Q59 15 56 26 Q62 35 52 37 Q30 42 6 35Z" fill="url(#i2)" stroke="#CDB68F" stroke-width="1.2"/><path d="M20 24 Q32 18 45 24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 31 Q31 37 48 31" stroke="#D9BF92" stroke-opacity=".7" stroke-width="1.6" fill="none"/></svg>',
+curls:'<svg viewBox="0 0 62 40"><defs><linearGradient id="i3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A5A32"/><stop offset="1" stop-color="#34190B"/></linearGradient></defs><g fill="url(#i3)"><rect x="5" y="22" width="27" height="9" rx="4.5" transform="rotate(-22 19 26)"/><rect x="26" y="26" width="27" height="9" rx="4.5" transform="rotate(14 39 30)"/><rect x="21" y="8" width="25" height="9" rx="4.5" transform="rotate(-8 34 12)"/><rect x="40" y="14" width="19" height="8" rx="4" transform="rotate(40 49 17)"/></g><g stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"><path d="M9 22l11-5M30 29l12 3M25 10l12-2"/></g></svg>',
+espresso:'<svg viewBox="0 0 62 40"><path d="M19 6 H43 L40.5 33 Q40 37 36 37 H26 Q22 37 21.5 33Z" fill="#fff" fill-opacity=".75" stroke="#C9B09B" stroke-width="1.6"/><path d="M21 14 H41 L39 32 Q38.6 35 35.6 35 H26.4 Q23.4 35 23 32Z" fill="#2A1208"/><path d="M21 14 H41 L40.4 19 Q31 23 21.6 19Z" fill="#D49A52"/><ellipse cx="31" cy="14" rx="10" ry="2.6" fill="#E6B26E"/><path d="M25 21 L24.4 31" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg>',
+cocoa:'<svg viewBox="0 0 62 40"><defs><radialGradient id="i5" cx=".5" cy=".2"><stop offset="0" stop-color="#B07850"/><stop offset="1" stop-color="#5A3220"/></radialGradient></defs><path d="M3 36 Q13 9 31 9 Q49 9 59 36Z" fill="url(#i5)"/><g fill="#7A4A30"><circle cx="9" cy="37" r="2"/><circle cx="52" cy="37" r="2.4"/><circle cx="19" cy="38" r="1.6"/><circle cx="43" cy="38" r="1.8"/><circle cx="31" cy="38.5" r="1.4"/></g><g fill="#fff" fill-opacity=".25"><circle cx="26" cy="18" r="1.4"/><circle cx="36" cy="22" r="1.2"/><circle cx="20" cy="27" r="1.3"/></g></svg>',
+cinnamon:'<svg viewBox="0 0 62 40"><defs><linearGradient id="i6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C47A3E"/><stop offset="1" stop-color="#7A3E18"/></linearGradient></defs><g stroke-linecap="round"><line x1="8" y1="30" x2="48" y2="11" stroke="url(#i6)" stroke-width="10"/><line x1="13" y1="35" x2="54" y2="20" stroke="url(#i6)" stroke-width="9"/><line x1="10" y1="27" x2="45" y2="11" stroke="#E7A56A" stroke-opacity=".55" stroke-width="2.2"/></g><circle cx="48" cy="11" r="4.8" fill="#C98048" stroke="#6B3414" stroke-width="1.6"/><circle cx="54" cy="20" r="4.3" fill="#C98048" stroke="#6B3414" stroke-width="1.6"/><path d="M45 11a3 2 0 1 1 4.5 .8" fill="none" stroke="#6B3414" stroke-width="1"/></svg>'};
+
+// ---------- live cup state + animation
+let disp=[],mixT=0,mixV=0,raf=0,energy=0,timers=[];
+const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+function sync(){S.layers.forEach((l,i)=>{if(disp[i]==null)disp[i]=0});disp.length=S.layers.length}
+function frame(){const L=S.layers.map((l,i)=>({k:l.k,u:disp[i]??0}));paint("m",L,{mix:mixV,ice:S.ice,sugar:S.sugar,energy,disp:L.map(()=>0).map((_,i)=>disp[i]).map(v=>v)})}
+function drawMine(){
+  sync();
+  // liq() compares target to displayed: pass targets through l.t
+  const L=S.layers.map((l,i)=>({k:l.k,u:disp[i]}));
+  const tgt=S.layers.map(l=>l.u);
+  const r=liq("m",L,mixV,S.ice,S.sugar,null);
+  let pour=-1;L.forEach((l,i)=>{if(tgt[i]-l.u>.06)pour=i});
+  paintWith(r,pour);
+}
+function paintWith(r,pour){
+  const u="m",sy=r.sy,vis=r.cum>.5?1:0;
+  $("L"+u).innerHTML=r.h;
+  $("P"+u).innerHTML=pour>=0?`<rect x="95" y="-44" width="10" height="${(sy+44).toFixed(1)}" rx="5" fill="${r.cols[pour]}" opacity=".93"/><rect x="98" y="-44" width="2.4" height="${(sy+44).toFixed(1)}" fill="#fff" opacity=".4"/><ellipse cx="100" cy="${sy.toFixed(1)}" rx="18" ry="4" fill="#fff" opacity=".3"/>`:"";
+  const nI={none:0,less:3,regular:5}[S.ice];
+  document.querySelectorAll("#C"+u+" .cb").forEach(g=>{const i=+g.dataset.i,q=CUBES[i],fl=FLOOR-q[2]-6-(i%2)*7,y=Math.min(fl,Math.max(q[1],sy-10));g.setAttribute("transform",`translate(0 ${(y-q[1]).toFixed(1)})`);g.setAttribute("opacity",i<nI?1:0)});
+  $("D"+u).setAttribute("opacity",nI?1:0);
+  const wob=energy*Math.sin(performance.now()/85)*2.2;
+  $("T"+u).setAttribute("transform",`translate(100 ${sy.toFixed(1)}) rotate(${(wob*.6).toFixed(2)}) scale(${r.k.toFixed(3)}) translate(-100 -${TOP})`);$("T"+u).style.opacity=vis;
+  $("S"+u).setAttribute("transform",`translate(0 ${(sy-TOP).toFixed(1)})`);$("S"+u).style.opacity=vis;
+}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){
+  raf=0;let busy=false;sync();
+  S.layers.forEach((l,i)=>{const df=l.u-disp[i];if(Math.abs(df)>.01){disp[i]+=Math.sign(df)*Math.max(Math.abs(df)*.1,.045);if(Math.sign(l.u-disp[i])!==Math.sign(df))disp[i]=l.u;busy=true}else disp[i]=l.u});
+  const dm=mixT-mixV;if(Math.abs(dm)>.005){mixV+=dm*.08;busy=true}else mixV=mixT;
+  if(energy>.03){energy*=.955;busy=true}else energy=0;
+  drawMine();if(busy)kick();
+}
+// ---------- recipe ops
+const syrupKey=()=>{const l=S.layers.find(l=>l.k==="vanilla"||l.k==="hazelnut");return l?l.k:"none"};
+function add(k){if(total(S.layers)>=CAP)return;const L=S.layers,last=L[L.length-1];if(last&&last.k===k)last.u++;else L.push({k,u:1});mixT=0;energy=1;sync();refresh();kick()}
+function del(i){S.layers.splice(i,1);disp.splice(i,1);sync();refresh();kick()}
+function setSyrup(t){
+  clearT();const i=S.layers.findIndex(l=>l.k==="vanilla"||l.k==="hazelnut");if(i>=0){S.layers.splice(i,1);disp.splice(i,1)}
+  if(t!=="none"){if(total(S.layers)>=CAP){const m=S.layers.reduce((a,l,j)=>l.u>S.layers[a].u?j:a,0);S.layers[m].u--;if(S.layers[m].u<=0){S.layers.splice(m,1);disp.splice(m,1)}}
+    S.layers.unshift({k:t,u:1});disp.unshift(0)}
+  mixT=0;energy=1;sync();refresh();kick()}
+function loadPreset(k){
+  clearT();S.preset=k;S.layers=[];disp=[];mixT=0;mixV=0;sync();
+  $("base").innerHTML=shell("b",VB_BASE);buildTop("b",new Set(),null);paint("b",PRE[k].r.map(r=>({k:r[0],u:r[1]})),{ice:"regular",sugar:50});
+  refresh();drawMine();let n=0;PRE[k].r.forEach(r=>{for(let i=0;i<r[1];i++)timers.push(setTimeout(()=>add(r[0]),300+(n++)*150))})}
+// ---------- names, price, UI
+function dname(L=S.layers,ice=S.ice){
+  if(!L.length)return "Your empty cup";
+  const has=k=>L.some(l=>l.k===k),milk=has("milk"),mt=has("matcha"),cf=has("coffee"),pc=has("peach"),by=has("bay");
+  const pre=ice==="none"?"Chilled ":"Iced ";let b;
+  if(milk&&mt&&cf)b="Dirty Matcha Latte";else if(milk&&mt)b="Matcha Latte";else if(milk&&cf)b="Latte";else if(mt&&cf)b="Matcha Coffee";else if(mt)b="Matcha";else if(cf)b="Coffee";
+  else if(pc&&by)b="Peach Bayberry";else if(pc)b=milk?"Peach Milk":"Yellow Peach";else if(by)b=milk?"Bayberry Milk":"Bayberry";else if(milk)b="Milk";else b="Custom blend";
+  const sy=has("vanilla")?"Vanilla ":has("hazelnut")?"Hazelnut ":"";return pre+sy+b}
+const price=()=>{const L=S.layers;if(!total(L))return 0;let p=1.5;L.forEach(l=>p+=ING[l.k].p*l.u);S.ex.forEach(k=>p+=EX[k][1]);return p};
+function refresh(){
+  const tt=total(S.layers),full=tt>=CAP,sk=syrupKey();
+  $("title").textContent=dname();$("price").textContent="£"+price().toFixed(2);$("ml").textContent=tt?`Your drink · ${tt*ML} ml`:"Your drink · empty";
+  const c=[];if(sk!=="none")c.push(SYN[sk]+" syrup");Object.keys(EX).forEach(k=>S.ex.has(k)&&c.push(EX[k][0]));
+  $("cap").textContent=c.length?c.join(" · "):"No extras added";
+  $("rec").innerHTML=S.layers.length?S.layers.map((l,i)=>`<div class="row"><i class="d" style="background:${ING[l.k].c}"></i><b>${ING[l.k].n}</b><span>${l.u*ML} ml</span><button data-dec="${i}" aria-label="Less">−</button><button data-del="${i}" aria-label="Remove">×</button></div>`).reverse().join(""):`<div class="empty">Your cup is empty. Pour an ingredient to begin.</div>`;
+  document.querySelectorAll("[data-add]").forEach(b=>b.disabled=full);
+  document.querySelectorAll("[data-drink]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.drink===S.preset));
+  document.querySelectorAll("[data-syr]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.syr===sk));
+  document.querySelectorAll("[data-ice]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.ice===S.ice));
+  document.querySelectorAll("[data-sug]").forEach(e=>e.setAttribute("aria-pressed",+e.dataset.sug===S.sugar));
+  document.querySelectorAll("[data-ex]").forEach(e=>e.checked=S.ex.has(e.dataset.ex));
+  $("stir").setAttribute("aria-pressed",mixT>0);$("stir").disabled=S.layers.length<2;$("reset").disabled=!tt;$("add").disabled=!tt;
+}
+// controls
+$("syr").innerHTML=Object.entries(SYN).map(([k,v])=>`<button class="pill" data-syr="${k}" aria-pressed="false">${v}</button>`).join("");
+$("ig").innerHTML=["coffee","matcha","milk","peach","bay"].map(k=>`<button class="ing" data-add="${k}"><i class="sw" style="background:radial-gradient(circle at 35% 30%,${mix(ING[k].c,"#ffffff",.4)},${ING[k].c})"></i><span><b>${ING[k].n}</b><small>+${ML} ml</small></span><em>+</em></button>`).join("")+`<div class="ing note"><span><b>Pour in order</b><small>Layers stack as you add them</small></span></div>`;
+$("xg").innerHTML=Object.entries(EX).map(([k,v])=>`<label class="xc"><input type="checkbox" data-ex="${k}"><b>${v[0].replace(" ","<br>")}</b>${IC[k]}</label>`).join("");
+$("ice").innerHTML=Object.entries(ICE).map(([k,v])=>`<button class="pill" data-ice="${k}" aria-pressed="false">${v}</button>`).join("");
+$("sug").innerHTML=SUG.map(s=>`<button class="pill" data-sug="${s}" aria-pressed="false">${s}%</button>`).join("");
+const pk=k=>{const u="t"+k;return `<button class="pk" data-drink="${k}" aria-pressed="false"><div class="tb" id="tb${k}">${shell(u,VB_BASE)}</div>${PRE[k].n}</button>`};
+$("pk1").innerHTML=["matcha","latte"].map(pk).join("");$("pk2").innerHTML=["peach","bay"].map(pk).join("");
+Object.keys(PRE).forEach(k=>{buildTop("t"+k,new Set(),null);paint("t"+k,PRE[k].r.map(r=>({k:r[0],u:r[1]})),{ice:"regular",sugar:50})});
+$("mine").innerHTML=shell("m",VB_MINE);buildTop("m",S.ex,null);
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.drink)loadPreset(d.drink);
+  else if(d.syr)setSyrup(d.syr);
+  else if(d.add)add(d.add);
+  else if(d.dec!==undefined){clearT();const l=S.layers[+d.dec];if(l.u>1){l.u--;mixT=0;refresh();kick()}else del(+d.dec)}
+  else if(d.del!==undefined){clearT();del(+d.del)}
+  else if(d.ice){S.ice=d.ice;refresh();kick()}
+  else if(d.sug){S.sugar=+d.sug;refresh();kick()}
+  else if(t.id==="stir"){mixT=mixT?0:1;refresh();kick()}
+  else if(t.id==="reset"){clearT();S.layers=[];disp=[];mixT=0;mixV=0;refresh();kick()}
+  else if(t.id==="add")addToCart()
+});
+document.addEventListener("change",e=>{const i=e.target,k=i.dataset&&i.dataset.ex;if(!k)return;i.checked?S.ex.add(k):S.ex.delete(k);buildTop("m",S.ex,i.checked?k:null);refresh();kick()});
+loadPreset("matcha");
+// ---------- cart
+let CART=[];try{CART=JSON.parse(localStorage.getItem("costa-cart")||"[]")}catch(e){CART=[]}
+const saveCart=()=>{try{localStorage.setItem("costa-cart",JSON.stringify(CART))}catch(e){}};
+const money=v=>"£"+v.toFixed(2);
+const qtyAll=()=>CART.reduce((a,i)=>a+i.qty,0);
+const C={mode:"pickup",promo:"",done:null};
+function updCount(){document.querySelectorAll(".cnt").forEach(e=>e.textContent=qtyAll())}
+function addToCart(){
+  const it={layers:S.layers.map(l=>({k:l.k,u:l.u})),ex:[...S.ex].sort(),ice:S.ice,sugar:S.sugar,unit:+price().toFixed(2),qty:1};
+  const sig=JSON.stringify([it.layers,it.ex,it.ice,it.sugar]);const f=CART.find(c=>c.sig===sig);
+  if(f)f.qty++;else{it.sig=sig;CART.push(it)}
+  saveCart();updCount();
+  const m=$("toast");m.innerHTML=`Added ${dname()} <button id="tcart" type="button">View cart</button>`;m.classList.add("on");$("addl").textContent="Added ✓";
+  clearTimeout(window._t);window._t=setTimeout(()=>{m.classList.remove("on");$("addl").textContent="Add to cart"},2600);
+}
+function totals(){
+  const sub=CART.reduce((a,i)=>a+i.unit*i.qty,0),fee=C.mode==="delivery"&&CART.length?2:0,disc=C.promo==="COSTA10"?sub*.1:0;
+  return{sub,fee,disc,total:Math.max(0,sub-disc+fee)}}
+function renderCart(){
+  const n=qtyAll();$("csub").textContent=n?`${n} drink${n>1?"s":""} ready to be made`:"";
+  $("items").innerHTML=CART.length?CART.map((it,i)=>{
+    const lines=[...it.layers].reverse().map(l=>`${ING[l.k].n} ${l.u*ML} ml`).join(" · ");
+    const exs=it.ex.length?it.ex.map(k=>EX[k][0]).join(" · "):"No extras";
+    return `<article class="item"><div class="ci">${shell("i"+i,VB_MINE)}</div><div class="cd"><h3>${dname(it.layers,it.ice)}</h3><p>${lines}</p><p>${exs}</p><p>${ICE[it.ice]} ice · ${it.sugar}% sugar</p><div class="ca"><div class="qty"><button data-qd="${i}" aria-label="Fewer">−</button><span>${it.qty}</span><button data-qi="${i}" aria-label="More">+</button></div><button class="lnk" data-edit="${i}">Edit</button><button class="lnk" data-rm="${i}">Remove</button></div></div><div class="cp"><b>${money(it.unit*it.qty)}</b><small>${money(it.unit)} each</small></div></article>`}).join(""):`<div class="cempty"><div class="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3>Your cart is empty</h3><p>Build a drink in the studio and it will show up here.</p><a class="btn" href="#studio">Start a drink</a></div>`;
+  CART.forEach((it,i)=>{buildTop("i"+i,new Set(it.ex),null);paint("i"+i,it.layers.map(l=>({k:l.k,u:l.u})),{ice:it.ice,sugar:it.sugar})});
+  const t=totals();
+  $("r-sub").textContent=money(t.sub);$("r-fee").textContent=money(t.fee);$("r-total").textContent=money(t.total);
+  $("r-disc-row").hidden=!t.disc;$("r-disc").textContent="−"+money(t.disc);
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===C.mode));
+  $("go").disabled=!CART.length;$("go-t").textContent=money(t.total);
+  $("eta").textContent=C.mode==="pickup"?"Ready for pickup in about 8 minutes":"Delivered in about 25 minutes";
+}
+function renderDone(){
+  $("cartbody").hidden=true;$("done").hidden=false;
+  $("onum").textContent=C.done.num;$("otot").textContent=money(C.done.total);$("oeta").textContent=C.done.eta;
+  $("olist").innerHTML=C.done.items.map(it=>`<li><span>${it.qty} × ${dname(it.layers,it.ice)}</span><b>${money(it.unit*it.qty)}</b></li>`).join("");
+}
+function route(){
+  const cartView=location.hash==="#cart";
+  if(!cartView)C.done=null;$("toast").classList.remove("on");
+  $("vs").hidden=cartView;$("vc").hidden=!cartView;
+  if(cartView){if(!C.done){$("cartbody").hidden=false;$("done").hidden=true;renderCart()}else renderDone()}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="tcart"){location.hash="cart";return}
+  if(d.qi!==undefined){CART[+d.qi].qty=Math.min(9,CART[+d.qi].qty+1)}
+  else if(d.qd!==undefined){const it=CART[+d.qd];it.qty--;if(it.qty<=0)CART.splice(+d.qd,1)}
+  else if(d.rm!==undefined){CART.splice(+d.rm,1)}
+  else if(d.edit!==undefined){const it=CART[+d.edit];clearT();S.layers=it.layers.map(l=>({k:l.k,u:l.u}));disp=S.layers.map(l=>l.u);S.ex=new Set(it.ex);S.ice=it.ice;S.sugar=it.sugar;mixT=mixV=0;CART.splice(+d.edit,1);saveCart();updCount();buildTop("m",S.ex,null);refresh();drawMine();location.hash="studio";return}
+  else if(d.mode){C.mode=d.mode}
+  else if(b.id==="apply"){const v=$("promo").value.trim().toUpperCase();C.promo=v==="COSTA10"?v:"";$("pmsg").textContent=C.promo?"10% off applied":(v?"That code isn’t valid":"")}
+  else if(b.id==="go"){const t=totals();C.done={num:"CO-"+(1000+Math.floor(Math.random()*9000)),total:t.total,eta:$("eta").textContent,items:CART.map(i=>({...i}))};CART=[];C.promo="";saveCart();updCount();renderDone();window.scrollTo(0,0);return}
+  else if(b.id==="again"){C.done=null;location.hash="studio";return}
+  else return;
+  saveCart();updCount();renderCart();
+});
+updCount();route();
+
+</script>
+</body>
+</html>
